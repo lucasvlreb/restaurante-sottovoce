@@ -1,0 +1,116 @@
+.hero-scroll-expand {
+  height: min(710px, calc(100vh - 88px));
+  min-height: 520px;
+  color: var(--ivory);
+  isolation: isolate;
+}
+
+.page-loading {
+  display: grid;
+  min-height: 60vh;
+  place-items: center;
+  color: var(--bronze);
+  font-family: var(--serif);
+  font-size: 38px;
+}
+
+.hero-scroll-expand .scroll-expand__stage {
+  background: var(--green);
+}
+
+.hero-scroll-expand .scroll-expand__title {
+  font: clamp(76px, 13.5vw, 180px) / .92 var(--serif);
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+
+.hero-scroll-expand .scroll-expand__title h1 {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.hero-scroll-expand .scroll-expand__hint {
+  bottom: 30px;
+  color: #e0d3be;
+  font-size: 9px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.hero-scroll-expand .scroll-expand__scrim {
+  background: linear-gradient(0deg, rgba(14, 19, 15, .56), rgba(14, 19, 15, .08) 58%, rgba(14, 19, 15, .24));
+}
+
+.hero-overlay-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  color: white;
+}
+
+.hero-overlay-content .hero-kicker {
+  margin: 0;
+  color: #e0d3be;
+}
+
+.hero-overlay-content .hero-tagline {
+  margin: 0 0 12px;
+  font: clamp(19px, 2.5vw, 28px) var(--serif);
+  letter-spacing: .07em;
+}
+
+.hero-overlay-content .hero-link {
+  margin: 0;
+}
+
+.hero-magnet,
+.reserve-magnet {
+  display: inline-block;
+}
+
+.hero-magnet .hero-link {
+  color: var(--ivory);
+}
+
+.manifesto-description {
+  max-width: 390px;
+  margin: 0 0 27px;
+  color: #716b61;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.manifesto-description > span {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 850px) {
+  .hero-scroll-expand {
+    height: calc(100vh - 75px);
+    min-height: 500px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-scroll-expand {
+    height: calc(100svh - 75px);
+    min-height: 500px;
+  }
+
+  .hero-scroll-expand .scroll-expand__title {
+    font-size: clamp(72px, 18vw, 116px);
+  }
+
+  .manifesto-description {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-expand .scroll-expand__frame,
+  .hero-scroll-expand .scroll-expand__media {
+    will-change: auto;
+  }
+}

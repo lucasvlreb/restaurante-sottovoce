@@ -1,0 +1,259 @@
+:root {
+  --ease-feedback: cubic-bezier(.23, 1, .32, 1);
+}
+
+/* A small, consistent response to actions throughout the site. */
+.main-nav > a:not(.nav-reserve) {
+  position: relative;
+  padding-block: 10px;
+}
+
+.main-nav > a:not(.nav-reserve)::after {
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  left: 0;
+  height: 1px;
+  content: "";
+  background: var(--bronze);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms var(--ease-feedback);
+}
+
+.main-nav > a:not(.nav-reserve):hover::after,
+.main-nav > a:not(.nav-reserve):focus-visible::after,
+.main-nav > a:not(.nav-reserve).active::after {
+  transform: scaleX(1);
+}
+
+.nav-reserve,
+.hero-link,
+.button-outline,
+.button-solid {
+  transition: transform 180ms var(--ease-feedback), background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.text-link svg {
+  transition: transform 180ms var(--ease-feedback);
+}
+
+.text-link:hover svg,
+.text-link:focus-visible svg {
+  transform: translate(2px, -2px);
+}
+
+.menu-toggle {
+  border-radius: 50%;
+  transition: color 160ms ease, background-color 160ms ease, transform 160ms var(--ease-feedback);
+}
+
+.menu-toggle:hover {
+  color: #fff;
+  background-color: rgb(255 255 255 / 8%);
+}
+
+.menu-toggle:active,
+.nav-reserve:active,
+.hero-link:active,
+.button-outline:active,
+.button-solid:active {
+  transform: scale(.98);
+}
+
+/* Menu rows keep their editorial form while making pointer position clear. */
+.menu-tab {
+  transition: color 180ms ease;
+}
+
+.menu-tab::after {
+  content: "";
+  height: 1px;
+  background: var(--bronze);
+  position: absolute;
+  bottom: -18px;
+  left: 0;
+  right: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms var(--ease-feedback);
+}
+
+.menu-tab:hover,
+.menu-tab:focus-visible,
+.menu-tab.active {
+  color: var(--ink);
+}
+
+.menu-tab:hover::after,
+.menu-tab:focus-visible::after,
+.menu-tab.active::after {
+  transform: scaleX(1);
+}
+
+.dish {
+  position: relative;
+  transition: border-color 180ms ease;
+}
+
+.dish::before {
+  position: absolute;
+  top: 1.15rem;
+  bottom: 1rem;
+  left: 0;
+  width: 1px;
+  content: "";
+  background: var(--bronze);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 220ms var(--ease-feedback);
+}
+
+.dish-title h2 {
+  transition: transform 220ms var(--ease-feedback), color 180ms ease;
+}
+
+.dish-title > span {
+  transition: color 180ms ease;
+}
+
+@media (hover: hover) {
+  .nav-reserve:hover,
+  .hero-link:hover,
+  .button-outline:hover,
+  .button-solid:hover {
+    transform: translateY(-2px);
+  }
+
+  .dish:hover,
+  .dish:focus-within {
+    border-bottom-color: var(--bronze);
+  }
+
+  .dish:hover::before,
+  .dish:focus-within::before {
+    transform: scaleY(1);
+  }
+
+  .dish:hover .dish-title h2,
+  .dish:focus-within .dish-title h2 {
+    color: var(--green);
+    transform: translateX(5px);
+  }
+
+  .dish:hover .dish-title > span,
+  .dish:focus-within .dish-title > span {
+    color: var(--wine);
+  }
+}
+
+/* Two images now sit together beside the experience copy. */
+.experience-grid {
+  grid-template-columns: minmax(250px, .82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: 5vw 7vw;
+}
+
+.experience-caption {
+  max-width: 440px;
+}
+
+.experience-caption-note {
+  margin-top: 30px;
+  padding-left: 15px;
+  border-left: 1px solid var(--bronze);
+  color: #81796b;
+  font: italic 15px/1.65 var(--serif);
+}
+
+.experience-photo-pair {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .78fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.experience-photo-pair .experience-large {
+  width: 100%;
+  height: clamp(360px, 40vw, 520px);
+  grid-row: auto;
+}
+
+.experience-photo-pair .experience-small {
+  width: 100%;
+  height: clamp(270px, 31vw, 400px);
+  margin-top: 82px;
+}
+
+@media (max-width: 850px) {
+  .experience-grid {
+    grid-template-columns: minmax(220px, .8fr) minmax(0, 1.2fr);
+    gap: 4vw;
+  }
+
+  .experience-photo-pair {
+    gap: 12px;
+  }
+
+  .experience-photo-pair .experience-large {
+    height: clamp(300px, 48vw, 440px);
+  }
+
+  .experience-photo-pair .experience-small {
+    height: clamp(230px, 38vw, 340px);
+    margin-top: 58px;
+  }
+}
+
+@media (max-width: 600px) {
+  .experience-grid {
+    grid-template-columns: 1fr;
+    gap: 27px;
+  }
+
+  .experience-caption {
+    padding-inline: 5vw;
+  }
+
+  .experience-photo-pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    gap: 11px;
+  }
+
+  .experience-photo-pair .experience-large {
+    height: 300px;
+  }
+
+  .experience-photo-pair .experience-small {
+    height: 235px;
+    margin-top: 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-nav > a:not(.nav-reserve)::after,
+  .nav-reserve,
+  .hero-link,
+  .button-outline,
+  .button-solid,
+  .text-link svg,
+  .menu-toggle,
+  .menu-tab,
+  .menu-tab::after,
+  .dish,
+  .dish::before,
+  .dish-title h2,
+  .dish-title > span {
+    transition-duration: .01ms;
+  }
+
+  .nav-reserve:hover,
+  .hero-link:hover,
+  .button-outline:hover,
+  .button-solid:hover,
+  .dish:hover .dish-title h2,
+  .dish:focus-within .dish-title h2 {
+    transform: none;
+  }
+}
