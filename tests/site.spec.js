@@ -19,7 +19,7 @@ test('as seis páginas institucionais abrem pela navegação', async ({ page }) 
 test('categorias do cardápio trocam a lista de pratos', async ({ page }) => {
   await page.goto('/cardapio', { waitUntil: 'commit' })
   await expect(page.getByRole('tabpanel')).toContainText('Burrata e pomodori')
-  await page.getByRole('tab', { name: 'Primi piatti' }).click()
+  await page.getByRole('option', { name: /Primi piatti/ }).click()
   await expect(page.getByRole('tabpanel')).toContainText('Tagliatelle al ragù')
   await expect(page.getByRole('tabpanel')).not.toContainText('Burrata e pomodori')
 })
@@ -81,9 +81,9 @@ test('experiência mostra duas fotos ao lado do texto', async ({ page }) => {
   }
 })
 
-test('chamadas de ação recebem movimento sutil no hover', async ({ page }) => {
+test('botões principais recebem movimento sutil no hover', async ({ page }) => {
   await page.goto('/', { waitUntil: 'commit' })
-  const button = page.locator('.button-outline').first()
+  const button = page.locator('.interactive-hover-button').first()
   await button.scrollIntoViewIfNeeded()
   await button.hover()
   await expect.poll(() => button.evaluate(element => getComputedStyle(element).transform)).not.toBe('none')

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowUpRight, CalendarDays, Clock3, UsersRound } from 'lucide-react'
 import { PageIntro } from '../components/Primitives.jsx'
 import { restaurant } from '../data/site.js'
+import { Button } from '../components/ui/button.tsx'
 
 const waPhone = import.meta.env.VITE_WHATSAPP_PHONE?.replace(/\D/g, '')
 
@@ -23,7 +24,7 @@ export function ReservationPage() {
       <div className="form-row"><label><span><CalendarDays size={15} /> Data</span><input type="date" name="date" required min={new Date().toISOString().slice(0, 10)} /></label><label><span><Clock3 size={15} /> Horário</span><select name="time" required defaultValue=""><option value="" disabled>Escolha</option>{['19:00','19:30','20:00','20:30','21:00','21:30','22:00'].map(t => <option key={t}>{t}</option>)}</select></label></div>
       <label><span><UsersRound size={15} /> Pessoas</span><select name="guests" defaultValue="2"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></label>
       <label>Alguma ocasião especial ou observação?<textarea name="notes" rows="3" placeholder="Opcional" /></label>
-      <button className="button-solid" type="submit">Solicitar reserva <ArrowUpRight size={15} /></button>
+      <Button className="button-solid" type="submit">Solicitar reserva <ArrowUpRight size={15} /></Button>
       {error && <p className="form-message" role="status">{error}</p>}{sent && <p className="form-success" role="status">Pedido aberto no WhatsApp. A equipe confirmará sua reserva por lá.</p>}
       <p className="form-fine">Solicitações dependem de confirmação. Para grupos acima de 7 pessoas, fale conosco pelo telefone {restaurant.phone}.</p>
     </form><aside className="reservation-aside"><p className="eyebrow">Prima di venire</p><h2>O jantar começa<br /><em>quando você chega.</em></h2><p>Para manter a experiência tranquila, pedimos pontualidade. Se precisar mudar o horário, avise nossa equipe.</p><div className="hours-list">{restaurant.hours.map(line => <span key={line}>{line}</span>)}</div></aside></div>

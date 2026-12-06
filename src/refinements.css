@@ -257,3 +257,107 @@
     transform: none;
   }
 }
+
+/* shadcn + React Bits: refinements in the Sottovoce visual language. */
+.home-menu-image-wrap { position: relative; }
+.home-menu-image-wrap > img { display: block; width: 100%; height: 460px; object-fit: cover; filter: saturate(.78); }
+.home-menu-image-wrap > .circular-text { position: absolute; right: -34px; bottom: -28px; z-index: 2; }
+.circular-stamp-center { display: grid; width: 74px; height: 74px; place-items: center; border: 1px solid rgb(234 227 213 / 45%); border-radius: 50%; font: italic 16px var(--serif); }
+.home-menu-cta { margin-top: 17px; border-color: #a18a6b; color: var(--ivory); }
+.home-menu-cta:hover { border-color: var(--ivory); background: var(--ivory); color: var(--green); }
+.reserve-magnet .interactive-hover-button { color: var(--ink); }
+.menu-category-list { margin-bottom: 24px; }
+.menu-category-list .animated-list__viewport { overflow-y: auto; }
+.menu-category-list .animated-list__item { min-height: 56px; padding: 13px 16px; border-bottom: 1px solid #d3c9b8; border-radius: 0; background: transparent; box-shadow: none; color: var(--ink); }
+.menu-category-list .animated-list__item:hover { background: rgb(161 138 107 / 8%); }
+.menu-category-list .animated-list__item[data-selected] { background: rgb(161 138 107 / 12%); }
+.menu-category-list .animated-list__title { font: 20px var(--serif); font-weight: 400; }
+.menu-category-list .animated-list__description { font-size: 10px; color: #81796b; }
+.menu-category-list .animated-list__rim { border-radius: 0; box-shadow: inset 2px 0 0 var(--bronze); }
+.menu-category-list .animated-list__indicator { display: none; }
+.experience-moments { padding: 105px 0 20px; max-width: 920px; margin: 0 auto; }
+.experience-moments > h2, .experience-gallery-heading h2 { margin: 0 0 38px; font: clamp(42px, 5.5vw, 68px)/1.04 var(--serif); font-weight: 400; letter-spacing: -.025em; }
+.experience-moments > h2 em, .experience-gallery-heading h2 em { color: var(--bronze); font-weight: 400; }
+.experience-stack { overflow: visible; }
+.experience-stack__inner { padding-inline: 0; }
+.experience-stack-card { display: flex; flex-direction: column; justify-content: center; gap: 12px; height: 300px; padding: clamp(24px, 5vw, 56px); border-radius: 2px; color: var(--ivory); box-shadow: 0 18px 42px rgb(31 32 26 / 12%); }
+.experience-stack-card--one { background: #283027; }
+.experience-stack-card--two { background: #6a4439; }
+.experience-stack-card--three { background: #8b795f; }
+.experience-stack-card > span { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: #d5c2a4; }
+.experience-stack-card h3 { margin: 0; font: clamp(36px, 5vw, 58px)/1 var(--serif); font-weight: 400; }
+.experience-stack-card p { max-width: 390px; margin: 0; font-size: 12px; line-height: 1.8; color: rgb(234 227 213 / 78%); }
+.experience-gallery { padding: 110px 0 0; }
+.experience-gallery-heading { margin-bottom: 36px; }
+.experience-gallery .three-d-marquee { height: min(650px, 65vw); min-height: 370px; background: #d9d0c0; }
+.three-d-marquee__canvas { transform: scale(.88) rotateX(45deg) rotateZ(35deg); transform-style: preserve-3d; }
+.three-d-marquee__grid { right: -7%; }
+.three-d-marquee img { aspect-ratio: 4 / 3; filter: saturate(.82); }
+.experience-scroll-reveal { max-width: 760px; margin: 0 auto 24px !important; color: var(--ink); text-align: center; }
+.experience-scroll-reveal .scroll-reveal-text { font: clamp(32px, 4.5vw, 54px)/1.25 var(--serif); font-weight: 400; }
+.experience-scroll-reveal .scroll-reveal-word { margin-right: .18em; }
+.interactive-hover-button { border-radius: 0; }
+.three-d-marquee__canvas img { transition: filter .4s ease, transform .7s cubic-bezier(.22,1,.36,1); }
+.three-d-marquee__canvas img:hover { filter: saturate(1.05); transform: scale(1.025); }
+@media (max-width: 850px) {
+  .home-menu-image-wrap > img { height: 370px; }
+  .experience-moments { padding-top: 75px; }
+  .experience-stack-card { height: 270px; }
+  .experience-gallery { padding-top: 80px; }
+}
+@media (max-width: 600px) {
+  .home-menu-image-wrap > img { height: 330px; }
+  .home-menu-image-wrap > .circular-text { right: -12px; bottom: -22px; transform: scale(.82); transform-origin: bottom right; }
+  .experience-stack-card { height: 245px; padding: 25px; }
+  .experience-gallery .three-d-marquee { height: 420px; min-height: 420px; }
+  .three-d-marquee__canvas { width: 690px; transform: scale(.72) rotateX(45deg) rotateZ(35deg); }
+  .three-d-marquee__grid { gap: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .three-d-marquee__canvas img { transition: none; }
+}
+.home-reserve-reveal { margin: 0 0 24px !important; max-width: 620px; }
+.home-reserve-reveal .scroll-reveal-text { display: block; font: clamp(38px, 5.2vw, 69px)/1.07 var(--serif); font-weight: 400; letter-spacing: -.02em; }
+button:not(.menu-toggle) { -webkit-tap-highlight-color: transparent; }
+button:not(.menu-toggle):active { transform: scale(.985); }
+button:focus-visible { outline: 2px solid var(--bronze); outline-offset: 4px; }
+@media (max-width: 600px) { .home-reserve-reveal .scroll-reveal-text { font-size: 50px; } }
+
+/* Contraste de alto nível: texto e ícone sempre contrastam com o fundo. */
+.interactive-hover-button {
+  --ihb-bg: transparent;
+  --ihb-fg: var(--ink);
+  --ihb-hover-bg: var(--green);
+  --ihb-hover-fg: var(--ivory);
+  color: var(--ihb-fg) !important;
+  background-color: var(--ihb-bg) !important;
+  border-color: var(--bronze) !important;
+  transition: color 260ms ease, background-color 260ms ease, border-color 260ms ease;
+}
+.interactive-hover-button > span,
+.interactive-hover-button > span svg { color: inherit !important; }
+.interactive-hover-button:hover,
+.interactive-hover-button:focus-visible,
+.interactive-hover-button:focus {
+  color: var(--ihb-hover-fg) !important;
+  background-color: var(--ihb-hover-bg) !important;
+  border-color: var(--ihb-hover-bg) !important;
+}
+.interactive-hover-button:active {
+  color: var(--ihb-hover-fg) !important;
+  background-color: var(--ihb-hover-bg) !important;
+}
+/* Na seção escura, o estado normal é claro; ao passar o mouse, inverte. */
+.home-menu-cta {
+  --ihb-fg: var(--ivory);
+  --ihb-bg: transparent;
+  --ihb-hover-bg: var(--ivory);
+  --ihb-hover-fg: var(--green);
+  border-color: var(--bronze) !important;
+}
+.reserve-magnet .interactive-hover-button {
+  --ihb-fg: var(--ink);
+  --ihb-bg: transparent;
+  --ihb-hover-bg: var(--green);
+  --ihb-hover-fg: var(--ivory);
+}

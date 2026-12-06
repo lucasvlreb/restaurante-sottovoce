@@ -13,7 +13,7 @@ export function PageIntro({ eyebrow, title, copy }) {
 
 export function ImageReveal({ src, alt, className = '', loading = 'lazy', reveal = true, fetchPriority = 'auto' }) {
   const reduce = useReducedMotion()
-  return <motion.figure className={`image-reveal ${className}`} initial={reveal && !reduce ? { clipPath: 'inset(0 0 100% 0)' } : false} whileInView={reveal ? { clipPath: 'inset(0 0 0% 0)' } : undefined} viewport={{ once: true, amount: .15 }} transition={{ duration: reduce ? 0 : .9, ease: [.76, 0, .24, 1] }}><img src={src} alt={alt} loading={loading} fetchPriority={fetchPriority} /></motion.figure>
+  return <motion.figure className={`image-reveal ${className}`} initial={reveal && !reduce ? { clipPath: 'inset(0 0 100% 0)' } : false} whileInView={reveal ? { clipPath: 'inset(0 0 0% 0)' } : undefined} viewport={{ once: true, amount: .15 }} transition={{ duration: reduce ? 0 : .9, ease: [.76, 0, .24, 1] }}><img src={src} alt={alt} loading={loading} fetchPriority={fetchPriority} onError={event => { event.currentTarget.onerror = null; event.currentTarget.src = "/images/photo-fallback.svg" }} /></motion.figure>
 }
 
 export function TextLink({ to, children, dark = false }) {
