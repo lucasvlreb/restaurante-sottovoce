@@ -8,15 +8,14 @@ export const restaurant = {
 }
 
 export const photos = {
-  // Fotografias originais do projeto, preservadas para manter a direção visual.
-  // Os parâmetros entregam versões responsivas e comprimidas pelo CDN do Unsplash.
-  hero: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2200&q=88',
-  pasta: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=1200&q=85',
-  table: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1600&q=85',
-  room: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=85',
-  chef: 'https://images.unsplash.com/photo-1556761223-4c4282c73f77?auto=format&fit=crop&w=1400&q=85',
-  wine: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1200&q=85',
-  plate: 'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=1000&q=85',
+  // Fotografias locais para carregar de forma consistente em desktop e mobile.
+  hero: '/images/photos/comidas.jpg',
+  pasta: '/images/photos/ambiente.jpg',
+  table: '/images/photos/experiencia.jpg',
+  room: '/images/photos/massa.jpg',
+  chef: '/images/photos/vinhos.jpg',
+  wine: '/images/photos/refeicao-italiana.webp',
+  plate: '/images/photos/antepastos.jpg',
 }
 
 export const menu = {

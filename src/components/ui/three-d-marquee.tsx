@@ -8,18 +8,18 @@ interface ThreeDMarqueeProps {
 }
 
 const defaultImages = [
-  'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=82',
-  'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=82',
-  'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=82',
-  'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=82',
-  'https://images.unsplash.com/photo-1556761223-4c4282c73f77?auto=format&fit=crop&w=900&q=82',
-  'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=900&q=82',
-  'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=82',
-  'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=82',
-  'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=82',
-  'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=82',
-  'https://images.unsplash.com/photo-1556761223-4c4282c73f77?auto=format&fit=crop&w=900&q=82',
-  'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=900&q=82',
+  '/images/photos/experiencia.jpg',
+  '/images/photos/massa.jpg',
+  '/images/photos/refeicao-italiana.webp',
+  '/images/photos/ambiente.jpg',
+  '/images/photos/antepastos.jpg',
+  '/images/photos/experiencia.jpg',
+  '/images/photos/massa.jpg',
+  '/images/photos/refeicao-italiana.webp',
+  '/images/photos/ambiente.jpg',
+  '/images/photos/antepastos.jpg',
+  '/images/photos/experiencia.jpg',
+  '/images/photos/massa.jpg',
 ]
 
 export default function ThreeDMarquee({ images = defaultImages, className, altPrefix = 'Sottovoce' }: ThreeDMarqueeProps) {
@@ -41,7 +41,7 @@ export default function ThreeDMarquee({ images = defaultImages, className, altPr
               >
                 {column.map((src, imageIndex) => (
                   <div className="relative overflow-hidden rounded-sm" key={`${src}-${imageIndex}`}>
-                    <img src={src} alt={`${altPrefix} — fotografia ${columnIndex * chunkSize + imageIndex + 1}`} loading="lazy" draggable={false} onError={event => { event.currentTarget.onerror = null; event.currentTarget.src = "/images/photo-fallback.svg" }} className="aspect-[4/3] h-auto w-full select-none object-cover" />
+                    <img src={src} alt={`${altPrefix} — fotografia ${columnIndex * chunkSize + imageIndex + 1}`} loading="eager" decoding="async" fetchPriority="low" referrerPolicy="no-referrer" draggable={false} onError={event => { const image = event.currentTarget; if (!image.dataset.retry) { image.dataset.retry = '1'; const retryUrl = new URL(image.src); retryUrl.searchParams.set('fm', 'jpg'); retryUrl.searchParams.set('q', '72'); retryUrl.searchParams.set('retry', '1'); image.src = retryUrl.toString(); } else { image.onerror = null; image.src = '/images/photo-fallback.svg'; } }} className="aspect-[4/3] h-auto w-full select-none object-cover" />
                   </div>
                 ))}
               </motion.figure>

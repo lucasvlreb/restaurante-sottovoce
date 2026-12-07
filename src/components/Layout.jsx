@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Instagram, Menu, X } from 'lucide-react'
 import { restaurant } from '../data/site.js'
 
 const links = [
@@ -23,7 +23,7 @@ export function Layout({ children }) {
     <main id="conteudo">{children}</main>
     <footer className="site-footer">
       <div className="footer-top"><Link className="brand footer-brand" to="/">Sottovoce<span>cucina italiana</span></Link><p>{restaurant.tagline}</p><Link className="text-link" to="/reservas">Uma mesa espera por você <ArrowUpRight size={15} /></Link></div>
-      <div className="footer-bottom"><span>© 2026 Sottovoce · Feito sem pressa</span><span>São Paulo · Brasil</span><a href="https://instagram.com/sottovoce.cucina" target="_blank" rel="noreferrer">Instagram ↗</a></div>
+      <div className="footer-bottom"><span>© 2026 Sottovoce · Feito sem pressa</span><span>São Paulo · Brasil</span><a className="instagram-link instagram-link--footer" href="https://www.instagram.com/sottovoce.cucina/" target="_blank" rel="noopener noreferrer" aria-label="Visite o Instagram do Sottovoce"><Instagram size={15} strokeWidth={1.6} /><span>Instagram</span><ArrowUpRight size={13} className="instagram-link-arrow" /></a></div>
     </footer>
   </>
 }

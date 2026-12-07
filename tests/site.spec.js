@@ -65,7 +65,7 @@ test('botão de reserva responde ao cursor com Magnet', async ({ page }) => {
 test('pratos têm mais detalhes e resposta visual ao passar o cursor', async ({ page }) => {
   await page.goto('/cardapio', { waitUntil: 'commit' })
   await expect(page.locator('main')).toContainText('secondo stagione.')
-  await expect(page.locator('.dish')).toHaveCount(4)
+  await expect(page.locator('.dish')).toHaveCount(8)
   const title = page.locator('.dish-title h2').first()
   await title.hover()
   await expect.poll(() => title.evaluate(element => getComputedStyle(element).transform)).not.toBe('none')
@@ -87,4 +87,22 @@ test('botões principais recebem movimento sutil no hover', async ({ page }) => 
   await button.scrollIntoViewIfNeeded()
   await button.hover()
   await expect.poll(() => button.evaluate(element => getComputedStyle(element).transform)).not.toBe('none')
+})
+
+
+test('a página inicial conduz o visitante por história, sabores, ambiente e reserva', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByRole('link', { name: /Conheça nossa história/ }).first()).toHaveAttribute('href', '/sobre')
+  await expect(page.locator('.home-experience')).toContainText('A noite também')
+  await expect(page.locator('.home-experience').getByRole('link')).toHaveAttribute('href', '/experiencia')
+  await expect(page.locator('.home-reserve').getByRole('button', { name: /Faça sua reserva/ })).toBeVisible()
+  await expect(page.locator('.home-reserve').getByRole('link', { name: /Conheça o ambiente/ })).toHaveAttribute('href', '/experiencia')
+})
+
+test('Instagram tem um link visualmente identificável no rodapé e no contato', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
+  const footerInstagram = page.locator('.instagram-link--footer')
+  await expect(footerInstagram).toHaveAttribute('href', 'https://www.instagram.com/sottovoce.cucina/')
+  await page.goto('/contato', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('.instagram-link--contact')).toContainText('@sottovoce.cucina')
 })

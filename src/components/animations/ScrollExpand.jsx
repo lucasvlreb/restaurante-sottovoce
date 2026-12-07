@@ -200,7 +200,7 @@ const ScrollExpand = ({
         playsInline
       />
     ) : (
-      <img ref={mediaRef} className="scroll-expand__media" src={src} alt={alt} draggable={false} onError={event => { event.currentTarget.onerror = null; event.currentTarget.src = "/images/photo-fallback.svg" }} />
+      <img ref={mediaRef} className="scroll-expand__media" src={src} alt={alt} loading="eager" fetchPriority="high" decoding="async" referrerPolicy="no-referrer" draggable={false} onError={event => { const image = event.currentTarget; if (!image.dataset.retry) { image.dataset.retry = "1"; const retryUrl = new URL(image.src); retryUrl.searchParams.set("fm", "jpg"); retryUrl.searchParams.set("q", "76"); retryUrl.searchParams.set("retry", "1"); image.src = retryUrl.toString(); } else { image.onerror = null; image.src = "/images/photo-fallback.svg"; } }} />
     );
 
   return (

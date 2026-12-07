@@ -361,3 +361,55 @@ button:focus-visible { outline: 2px solid var(--bronze); outline-offset: 4px; }
   --ihb-hover-bg: var(--green);
   --ihb-hover-fg: var(--ivory);
 }
+
+
+/* Gentle editorial cues guide visitors forward without restricting direct navigation. */
+.section-next-note { display: block; margin-top: 25px; color: #9a8b76; font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
+.section-next-note--dark { color: #c3b8a5; }
+.experience-before-reserve { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding-bottom: 4px; border-bottom: 1px solid rgb(161 138 107 / 55%); color: var(--ink); font-size: 10px; transition: gap 220ms var(--ease-feedback), color 180ms ease; }
+.experience-before-reserve:hover { gap: 13px; color: var(--wine); }
+.step-forward { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin: 88px 0 18px; padding: 28px 0; border-top: 1px solid #c8bba6; border-bottom: 1px solid #c8bba6; color: var(--ink); transition: padding 240ms var(--ease-feedback), border-color 200ms ease; }
+.step-forward-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
+.step-forward-eyebrow { color: var(--bronze); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+.step-forward-title { max-width: 660px; font: clamp(27px, 4vw, 47px)/1.12 var(--serif); }
+.step-forward-label { margin-top: 5px; color: #746b5f; font-size: 10px; }
+.step-forward-icon { display: grid; width: 48px; height: 48px; flex: 0 0 48px; place-items: center; border: 1px solid var(--bronze); border-radius: 50%; color: var(--green); transition: color 220ms ease, background-color 220ms ease, transform 240ms var(--ease-feedback); }
+.step-forward:hover { padding-inline: 12px; border-color: var(--bronze); }
+.step-forward:hover .step-forward-icon { transform: translateX(4px); color: var(--ivory); background: var(--green); }
+.instagram-link { display: inline-flex; width: fit-content; align-items: center; gap: 10px; color: inherit; font-size: 11px; transition: color 180ms ease, transform 220ms var(--ease-feedback); }
+.instagram-link > svg:first-child { color: var(--bronze); transition: color 180ms ease, transform 220ms var(--ease-feedback); }
+.instagram-link-arrow { opacity: .7; transition: transform 220ms var(--ease-feedback), opacity 180ms ease; }
+.instagram-link:hover, .instagram-link:focus-visible { color: var(--bronze); transform: translateY(-1px); }
+.instagram-link:hover > svg:first-child, .instagram-link:focus-visible > svg:first-child { color: currentColor; transform: scale(1.08); }
+.instagram-link:hover .instagram-link-arrow, .instagram-link:focus-visible .instagram-link-arrow { transform: translate(3px, -3px); opacity: 1; }
+.instagram-link--footer { padding: 10px 14px; border: 1px solid rgb(195 184 165 / 35%); border-radius: 999px; color: var(--ivory); }
+.instagram-link--footer:hover, .instagram-link--footer:focus-visible { border-color: var(--bronze); color: #d8c5a7; }
+.instagram-link--contact { padding-bottom: 5px; border-bottom: 1px solid rgb(161 138 107 / 55%); }
+@media (max-width: 600px) {
+  .step-forward { margin-top: 62px; padding: 23px 0; gap: 16px; }
+  .step-forward-icon { width: 42px; height: 42px; flex-basis: 42px; }
+  .step-forward-title { font-size: clamp(25px, 7vw, 34px); }
+  .experience-before-reserve { line-height: 1.6; }
+}
+
+.home-experience {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(260px, .88fr);
+  align-items: center;
+  gap: clamp(38px, 8vw, 120px);
+  background: #e3dacb;
+}
+.home-experience-photo { min-width: 0; overflow: hidden; }
+.home-experience-photo img { display: block; width: 100%; height: clamp(330px, 43vw, 540px); object-fit: cover; transition: transform 900ms cubic-bezier(.2,.7,.1,1); }
+.home-experience-photo:hover img { transform: scale(1.025); }
+.home-experience-copy { max-width: 410px; }
+.home-experience-copy h2 { margin: 0 0 20px; font: clamp(40px, 5vw, 65px)/1.06 var(--serif); font-weight: 400; letter-spacing: -.02em; }
+.home-experience-copy h2 em { color: var(--bronze); font-weight: 400; }
+.home-experience-copy > p:not(.eyebrow) { max-width: 360px; margin: 0 0 25px; color: #716b61; font-size: 13px; line-height: 1.9; }
+.home-experience-copy .text-link { margin-top: 5px; }
+@media (max-width: 600px) {
+  .home-experience { grid-template-columns: 1fr; gap: 30px; padding: 72px 7vw; }
+  .home-experience-photo img { height: 330px; }
+  .home-experience-copy { padding-inline: 5vw; }
+  .home-experience-copy h2 { font-size: 49px; }
+}

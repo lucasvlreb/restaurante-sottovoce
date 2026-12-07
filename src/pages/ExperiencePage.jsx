@@ -1,4 +1,4 @@
-import { Reveal, PageIntro, ImageReveal } from '../components/Primitives.jsx'
+import { Reveal, PageIntro, ImageReveal, StepForward } from '../components/Primitives.jsx'
 import { photos } from '../data/site.js'
 import ScrollStack, { ScrollStackItem } from '../components/ui/scroll-stack.tsx'
 import ThreeDMarquee from '../components/ui/three-d-marquee.tsx'
@@ -17,5 +17,6 @@ export function ExperiencePage() {
     </section>
     <section className="experience-gallery"><div className="experience-gallery-heading"><p className="eyebrow">La nostra casa</p><h2>Um pouco do<br /><em>nosso universo.</em></h2></div><ThreeDMarquee images={[photos.hero, photos.pasta, photos.table, photos.room, photos.chef, photos.plate, photos.wine, photos.pasta, photos.table, photos.plate, photos.room, photos.hero]} altPrefix="Sottovoce" /></section>
     <section className="experience-bottom"><p>Buon cibo. Buona compagnia.<br /><em>E tutto il tempo del mondo.</em></p><span>O prazer está nos detalhes.</span></section>
+    <StepForward eyebrow="04 · La vostra tavola" title="A próxima parte dessa história pode ser à sua mesa." to="/reservas" label="Escolher uma mesa" />
   </div>
 }
